@@ -1,5 +1,6 @@
 
 :root {
+    color-scheme: only light;
     --bg: #ffffff;
     --surface: #ffffff;
     --text: #10172d;
@@ -11,6 +12,7 @@
     --shadow: 0 15px 35px rgba(30, 30, 30, 0.08);
 }
 body.dark-theme {
+    color-scheme: dark;
     --bg: #11151f;
     --surface: #1b2230;
     --text: #f4f5f8;
