@@ -582,7 +582,7 @@ function initFooterYear() {
 
 function initReveal() {
     const items = document.querySelectorAll(
-        ".direction-card, .why-points > div, .about-values article, .contact-card"
+        ".direction-card, .why-points > div, .about-values article, .contact-row"
     );
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
