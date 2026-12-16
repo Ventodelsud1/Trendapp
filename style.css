@@ -774,8 +774,14 @@ button, a { touch-action: manipulation; }
     top: 110px;
     padding: 40px 38px;
     border-radius: 20px;
-    background: #10172d;
-    color: #fff;
+    /* Panel colours follow the site theme */
+    --panel-bg: var(--orange-light);
+    --panel-text: var(--text);
+    --panel-muted: var(--muted);
+    --panel-line: rgba(241, 90, 36, .22);
+    --panel-hover: rgba(241, 90, 36, .06);
+    background: var(--panel-bg);
+    color: var(--panel-text);
     overflow: hidden;
 }
 .contact-panel::before {
@@ -786,7 +792,7 @@ button, a { touch-action: manipulation; }
     width: 260px;
     height: 260px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(241, 90, 36, .45), transparent 70%);
+    background: radial-gradient(circle, rgba(241, 90, 36, .28), transparent 70%);
     pointer-events: none;
 }
 .contact-panel > * {
@@ -798,7 +804,7 @@ button, a { touch-action: manipulation; }
     margin-bottom: 12px;
 }
 .contact-panel > p {
-    color: rgba(255, 255, 255, .72);
+    color: var(--panel-muted);
     line-height: 1.75;
     font-size: 15px;
 }
@@ -811,36 +817,39 @@ button, a { touch-action: manipulation; }
 .panel-button {
     display: inline-block;
     padding: 12px 22px;
-    border: 1.5px solid rgba(255, 255, 255, .35);
+    border: 1.5px solid var(--panel-text);
     border-radius: 12px;
-    color: #fff;
+    color: var(--panel-text);
     font-weight: 700;
     font-size: 15px;
     transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
 }
 .panel-button:hover,
 .panel-button:focus-visible {
-    border-color: #fff;
+    border-color: var(--orange);
+    color: var(--orange);
     transform: translateY(-2px);
 }
 .panel-button--primary {
     background: var(--orange);
     border-color: var(--orange);
+    color: #fff;
 }
 .panel-button--primary:hover,
 .panel-button--primary:focus-visible {
     background: #ff7a45;
     border-color: #ff7a45;
+    color: #fff;
 }
 .contact-panel-social {
     margin-top: 32px;
     padding-top: 24px;
-    border-top: 1px solid rgba(255, 255, 255, .14);
+    border-top: 1px solid var(--panel-line);
     display: grid;
     gap: 10px;
 }
 .contact-panel-social p {
-    color: rgba(255, 255, 255, .55);
+    color: var(--panel-muted);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.6px;
@@ -851,29 +860,33 @@ button, a { touch-action: manipulation; }
     align-items: center;
     gap: 12px;
     padding: 12px 14px;
-    border: 1px solid rgba(255, 255, 255, .14);
+    border: 1px solid var(--panel-line);
     border-radius: 12px;
-    color: #fff;
+    color: var(--panel-text);
     font-weight: 700;
     transition: border-color .2s ease, background-color .2s ease;
 }
 .panel-social svg {
-    color: #ff7a45;
+    color: var(--orange);
     flex-shrink: 0;
 }
 .panel-social small {
     margin-left: auto;
-    color: rgba(255, 255, 255, .55);
+    color: var(--panel-muted);
     font-weight: 500;
     font-size: 13px;
 }
 .panel-social:hover,
 .panel-social:focus-visible {
-    border-color: rgba(255, 255, 255, .45);
-    background: rgba(255, 255, 255, .05);
+    border-color: var(--orange);
+    background: var(--panel-hover);
 }
 body.dark-theme .contact-panel {
-    background: #1b2230;
+    --panel-bg: #1b2230;
+    --panel-text: #fff;
+    --panel-muted: rgba(255, 255, 255, .62);
+    --panel-line: rgba(255, 255, 255, .14);
+    --panel-hover: rgba(255, 255, 255, .05);
     border: 1px solid var(--border);
 }
 
