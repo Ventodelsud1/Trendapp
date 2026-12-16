@@ -99,6 +99,38 @@ body.dark-theme .logo-on-dark {
   background: var(--accent-soft);
 }
 
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 .container {
   width: min(90%, 780px);
   margin: 48px auto 80px;
@@ -187,6 +219,20 @@ section p {
   .languages button {
     padding: 7px 6px;
     font-size: 12px;
+  }
+
+  .topbar {
+    gap: 10px;
+  }
+
+  .topbar-right {
+    gap: 4px;
+  }
+
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
   }
 
   .container {
