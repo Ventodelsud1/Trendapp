@@ -1,6 +1,6 @@
 
 :root {
-    color-scheme: only light;
+    color-scheme: light;
     --bg: #ffffff;
     --surface: #ffffff;
     --text: #10172d;
@@ -1291,4 +1291,12 @@ body.dark-theme .primary-button {
 body.dark-theme .primary-button:hover {
     background: var(--orange);
     color: #fff;
+}
+
+
+/* Declares dark-mode support to phone browsers (Samsung Internet etc.) so they do not force-darken the light theme */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: light dark;
+    }
 }

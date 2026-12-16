@@ -5,7 +5,7 @@
 }
 
 :root {
-  color-scheme: only light;
+  color-scheme: light;
   --accent: #f15a24;
   --text: #151b2d;
   --muted: #687080;
@@ -255,5 +255,12 @@ section p {
 
   section p {
     font-size: 14px;
+  }
+}
+
+/* Declares dark-mode support to phone browsers (Samsung Internet etc.) so they do not force-darken the light theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light dark;
   }
 }

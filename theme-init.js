@@ -10,9 +10,17 @@ if (window.top !== window.self) {
     } catch (error) {}
 }
 
-// 2. Apply the saved theme before the first paint (no light flash).
-try {
-    if (localStorage.getItem("trendapp-theme") === "dark") {
+// 2. Apply the theme before the first paint (no flash).
+//    A theme chosen with the button wins; otherwise follow the phone/computer setting.
+(function () {
+    var saved = null;
+    try {
+        saved = localStorage.getItem("trendapp-theme");
+    } catch (error) {}
+
+    var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    if (saved === "dark" || (saved !== "light" && systemDark)) {
         document.body.classList.add("dark-theme");
     }
-} catch (error) {}
+})();

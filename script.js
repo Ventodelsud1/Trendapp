@@ -488,16 +488,7 @@ function initTheme() {
         return;
     }
 
-    let savedTheme = "light";
-
-    try {
-        savedTheme = localStorage.getItem("trendapp-theme") || "light";
-    } catch (error) {}
-
-    if (savedTheme === "dark") {
-        document.body.classList.add("dark-theme");
-    }
-
+    // The starting theme is already applied by theme-init.js
     updateThemeButton();
 
     themeButton.addEventListener("click", function() {
